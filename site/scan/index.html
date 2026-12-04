@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2942">
+<title>UNISOL Â· PrÃ©sence</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #0D2942;
+    --blue: #087FB8;
+    --ink: #18283A;
+    --muted: #667487;
+    --line: #E6EBF1;
+    --bg: #F4F6FA;
+    --green: #16834A;
+    --red: #B42318;
+    --amber: #9A6700;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 22px 18px 34px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--navy), #15537A);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .brand-name { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(13, 41, 66, 0.04);
+  }
+  .session-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #EAF5FB;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .pill.closed { background: #F0F3F7; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 12px; }
+  h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  h2 { font-size: 19px; margin: 0 0 14px; line-height: 1.25; }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .meta > div { min-width: 0; }
+  .meta-label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #8290A2;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .meta-value { font-size: 13px; font-weight: 650; color: #35516B; word-break: break-word; }
+  form { display: grid; gap: 12px; margin-top: 14px; }
+  label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; color: #526176; }
+  input {
+    width: 100%;
+    border: 1px solid #DCE3EB;
+    background: #fff;
+    border-radius: 13px;
+    padding: 13px 14px;
+    font-size: 16px;
+    color: var(--ink);
+    outline: none;
+  }
+  input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(8, 127, 184, 0.12); }
+  button {
+    width: 100%;
+    border: 0;
+    border-radius: 13px;
+    padding: 15px 16px;
+    background: linear-gradient(135deg, var(--navy), #15537A);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .status {
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+    margin-bottom: 14px;
+    border: 1px solid transparent;
+  }
+  .status.success { background: #EAF7F0; color: var(--green); border-color: #C8EBD8; }
+  .status.error { background: #FFF1F0; color: var(--red); border-color: #F7D4D0; }
+  .status.info { background: #EAF5FB; color: #0B5E87; border-color: #CDE8F5; }
+  footer {
+    text-align: center;
+    color: #8A97A8;
+    font-size: 11px;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: -3px;
+    margin-right: 7px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="brand">
+    <div class="logo">U</div>
+    <div>
+      <div class="brand-name">UNISOL</div>
+      <div class="brand-sub">Confirmation de prÃ©sence</div>
+    </div>
+  </header>
+
+  <section id="session" class="card">
+    <div class="session-top">
+      <span id="session-pill" class="pill">SÃ©ance</span>
+      <span id="session-date" class="muted">Chargementâ¦</span>
+    </div>
+    <h2 id="session-module">Chargement de la sÃ©anceâ¦</h2>
+    <div class="meta">
+      <div>
+        <span class="meta-label">Horaire</span>
+        <span id="session-time" class="meta-value">â</span>
+      </div>
+      <div>
+        <span class="meta-label">Salle</span>
+        <span id="session-room" class="meta-value">â</span>
+      </div>
+      <div>
+        <span class="meta-label">Enseignant</span>
+        <span id="session-teacher" class="meta-value">â</span>
+      </div>
+      <div>
+        <span class="meta-label">Type</span>
+        <span id="session-type" class="meta-value">â</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="status" class="status info" hidden></div>
+
+  <section id="auth" class="card" hidden>
+    <h1>Confirmer ma prÃ©sence</h1>
+    <p class="muted" style="margin:0 0 4px;">Connectez-vous avec votre compte Ã©tudiant UNISOL.</p>
+    <form id="login-form">
+      <label>Adresse e-mail
+        <input id="email" type="email" autocomplete="username" inputmode="email" required>
+      </label>
+      <label>Mot de passe
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button id="submit" type="submit">Valider ma prÃ©sence</button>
+    </form>
+  </section>
+
+  <footer>UNISOL Â· PrÃ©sence sÃ©curisÃ©e<br>Votre prÃ©sence sera validÃ©e par lâenseignant.</footer>
+</main>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://inllzjknkltegbuypcsa.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_y-MnqZBJJS2k9GP6lCbgbw_0Z3ZFLeK";
+  var API_URL = "https://inllzjknkltegbuypcsa.supabase.co/functions/v1/teacher-api";
+  var STORAGE_KEY = 'unisol_teacher_scan_session';
+
+  var token = new URLSearchParams(window.location.search).get('token') || '';
+  var statusEl = document.getElementById('status');
+  var authEl = document.getElementById('auth');
+  var form = document.getElementById('login-form');
+  var submit = document.getElementById('submit');
+  var sessionPill = document.getElementById('session-pill');
+
+  function setStatus(kind, message) {
+    statusEl.className = 'status ' + kind;
+    statusEl.textContent = message;
+    statusEl.hidden = false;
+  }
+
+  function clearStatus() {
+    statusEl.hidden = true;
+    statusEl.textContent = '';
+  }
+
+  function setBusy(busy) {
+    submit.disabled = busy;
+    submit.innerHTML = busy
+      ? '<span class="spinner"></span>VÃ©rificationâ¦'
+      : 'Valider ma prÃ©sence';
+  }
+
+  function formatDate(value) {
+    if (!value) return 'â';
+    var parts = String(value).split('-');
+    if (parts.length !== 3) return value;
+    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    try {
+      return date.toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+    } catch (e) {
+      return value;
+    }
+  }
+
+  function renderSession(session) {
+    document.getElementById('session-module').textContent = session.moduleIntitule || 'SÃ©ance';
+    document.getElementById('session-date').textContent = formatDate(session.jour);
+    document.getElementById('session-time').textContent =
+      (session.creneau && session.creneau.debut ? session.creneau.debut : 'â') +
+      ' â ' +
+      (session.creneau && session.creneau.fin ? session.creneau.fin : 'â');
+    document.getElementById('session-room').textContent = session.salleLibelle || 'â';
+    document.getElementById('session-teacher').textContent = session.enseignantNom || 'â';
+    document.getElementById('session-type').textContent = session.type || 'â';
+    if (session.appelClosAt) {
+      sessionPill.textContent = 'Appel clÃ´turÃ©';
+      sessionPill.className = 'pill closed';
+    } else {
+      sessionPill.textContent = 'Appel ouvert';
+      sessionPill.className = 'pill';
+    }
+  }
+
+  function readStoredSession() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.access_token || !parsed.expires_at) return null;
+      if (Number(parsed.expires_at) < Date.now() + 30000) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storeSession(data) {
+    try {
+      var expiresAt = data.expires_at
+        ? Number(data.expires_at) * 1000
+        : Date.now() + Number(data.expires_in || 3600) * 1000;
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        access_token: data.access_token,
+        expires_at: expiresAt
+      }));
+    } catch (e) {
+      // Storage may be unavailable in private mode; login still works.
+    }
+  }
+
+  function clearStoredSession() {
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function showLogin(message) {
+    authEl.hidden = false;
+    if (message) setStatus('error', message);
+    var email = document.getElementById('email');
+    if (email) email.focus();
+  }
+
+  async function attemptScan(accessToken) {
+    clearStatus();
+    setBusy(true);
+    try {
+      var response = await fetch(API_URL + '/qr/scan', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + accessToken,
+          'apikey': SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ token: token })
+      });
+      var data = await response.json().catch(function () { return {}; });
+
+      if (response.status === 401) {
+        clearStoredSession();
+        showLogin('Session expirÃ©e. Reconnectez-vous.');
+        return;
+      }
+      if (!response.ok) {
+        setStatus('error', data.error || 'Impossible dâenregistrer la prÃ©sence.');
+        showLogin();
+        return;
+      }
+
+      authEl.hidden = true;
+      if (data.duplicate) {
+        setStatus('success', 'Votre prÃ©sence est dÃ©jÃ  enregistrÃ©e et attend la validation de lâenseignant.');
+      } else {
+        setStatus('success', 'PrÃ©sence enregistrÃ©e ! Elle sera validÃ©e par lâenseignant.');
+      }
+    } catch (error) {
+      setStatus('error', 'Connexion au serveur impossible. VÃ©rifiez votre rÃ©seau puis rÃ©essayez.');
+      showLogin();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadInfo() {
+    if (!token) {
+      setStatus('error', 'Lien invalide : aucun jeton QR. Scannez le QR affichÃ© par lâenseignant.');
+      return;
+    }
+
+    try {
+      var response = await fetch(
+        API_URL + '/qr/info?token=' + encodeURIComponent(token)
+      );
+      var data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        setStatus('error', data.error || 'QR invalide ou expirÃ©. Demandez un nouveau QR Ã  lâenseignant.');
+        return;
+      }
+
+      renderSession(data.session || {});
+      if (data.closed) {
+        setStatus('error', 'Lâappel est clÃ´turÃ© pour cette sÃ©ance.');
+        return;
+      }
+
+      var stored = readStoredSession();
+      if (stored) {
+        await attemptScan(stored.access_token);
+      } else {
+        showLogin();
+      }
+    } catch (error) {
+      setStatus('error', 'Impossible de vÃ©rifier le QR. VÃ©rifiez votre rÃ©seau puis rÃ©essayez.');
+    }
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    clearStatus();
+
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    if (!email || !password) return;
+
+    setBusy(true);
+    try {
+      var response = await fetch(
+        SUPABASE_URL + '/auth/v1/token?grant_type=password',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ email: email, password: password })
+        }
+      );
+      var data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        setStatus('error', data.error_description || data.msg || 'E-mail ou mot de passe incorrect.');
+        return;
+      }
+      storeSession(data);
+      await attemptScan(data.access_token);
+    } catch (error) {
+      setStatus('error', 'Connexion impossible. VÃ©rifiez votre rÃ©seau puis rÃ©essayez.');
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  loadInfo();
+})();
+</script>
+</body>
+</html>
