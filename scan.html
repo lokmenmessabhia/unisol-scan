@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D2942">
-<title>UNISOL Â· PrÃ©sence</title>
+<title>UNISOL · Présence</title>
 <style>
   :root {
     color-scheme: light;
@@ -167,32 +167,32 @@
     <div class="logo">U</div>
     <div>
       <div class="brand-name">UNISOL</div>
-      <div class="brand-sub">Confirmation de prÃ©sence</div>
+      <div class="brand-sub">Confirmation de présence</div>
     </div>
   </header>
 
   <section id="session" class="card">
     <div class="session-top">
-      <span id="session-pill" class="pill">SÃ©ance</span>
-      <span id="session-date" class="muted">Chargementâ¦</span>
+      <span id="session-pill" class="pill">Séance</span>
+      <span id="session-date" class="muted">Chargement…</span>
     </div>
-    <h2 id="session-module">Chargement de la sÃ©anceâ¦</h2>
+    <h2 id="session-module">Chargement de la séance…</h2>
     <div class="meta">
       <div>
         <span class="meta-label">Horaire</span>
-        <span id="session-time" class="meta-value">â</span>
+        <span id="session-time" class="meta-value">—</span>
       </div>
       <div>
         <span class="meta-label">Salle</span>
-        <span id="session-room" class="meta-value">â</span>
+        <span id="session-room" class="meta-value">—</span>
       </div>
       <div>
         <span class="meta-label">Enseignant</span>
-        <span id="session-teacher" class="meta-value">â</span>
+        <span id="session-teacher" class="meta-value">—</span>
       </div>
       <div>
         <span class="meta-label">Type</span>
-        <span id="session-type" class="meta-value">â</span>
+        <span id="session-type" class="meta-value">—</span>
       </div>
     </div>
   </section>
@@ -200,8 +200,8 @@
   <div id="status" class="status info" hidden></div>
 
   <section id="auth" class="card" hidden>
-    <h1>Confirmer ma prÃ©sence</h1>
-    <p class="muted" style="margin:0 0 4px;">Connectez-vous avec votre compte Ã©tudiant UNISOL.</p>
+    <h1>Confirmer ma présence</h1>
+    <p class="muted" style="margin:0 0 4px;">Connectez-vous avec votre compte étudiant UNISOL.</p>
     <form id="login-form">
       <label>Adresse e-mail
         <input id="email" type="email" autocomplete="username" inputmode="email" required>
@@ -209,11 +209,11 @@
       <label>Mot de passe
         <input id="password" type="password" autocomplete="current-password" required>
       </label>
-      <button id="submit" type="submit">Valider ma prÃ©sence</button>
+      <button id="submit" type="submit">Valider ma présence</button>
     </form>
   </section>
 
-  <footer>UNISOL Â· PrÃ©sence sÃ©curisÃ©e<br>Votre prÃ©sence sera validÃ©e par lâenseignant.</footer>
+  <footer>UNISOL · Présence sécurisée<br>Votre présence sera validée par l’enseignant.</footer>
 </main>
 
 <script>
@@ -244,12 +244,12 @@
   function setBusy(busy) {
     submit.disabled = busy;
     submit.innerHTML = busy
-      ? '<span class="spinner"></span>VÃ©rificationâ¦'
-      : 'Valider ma prÃ©sence';
+      ? '<span class="spinner"></span>Vérification…'
+      : 'Valider ma présence';
   }
 
   function formatDate(value) {
-    if (!value) return 'â';
+    if (!value) return '—';
     var parts = String(value).split('-');
     if (parts.length !== 3) return value;
     var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
@@ -263,17 +263,17 @@
   }
 
   function renderSession(session) {
-    document.getElementById('session-module').textContent = session.moduleIntitule || 'SÃ©ance';
+    document.getElementById('session-module').textContent = session.moduleIntitule || 'Séance';
     document.getElementById('session-date').textContent = formatDate(session.jour);
     document.getElementById('session-time').textContent =
-      (session.creneau && session.creneau.debut ? session.creneau.debut : 'â') +
-      ' â ' +
-      (session.creneau && session.creneau.fin ? session.creneau.fin : 'â');
-    document.getElementById('session-room').textContent = session.salleLibelle || 'â';
-    document.getElementById('session-teacher').textContent = session.enseignantNom || 'â';
-    document.getElementById('session-type').textContent = session.type || 'â';
+      (session.creneau && session.creneau.debut ? session.creneau.debut : '—') +
+      ' – ' +
+      (session.creneau && session.creneau.fin ? session.creneau.fin : '—');
+    document.getElementById('session-room').textContent = session.salleLibelle || '—';
+    document.getElementById('session-teacher').textContent = session.enseignantNom || '—';
+    document.getElementById('session-type').textContent = session.type || '—';
     if (session.appelClosAt) {
-      sessionPill.textContent = 'Appel clÃ´turÃ©';
+      sessionPill.textContent = 'Appel clôturé';
       sessionPill.className = 'pill closed';
     } else {
       sessionPill.textContent = 'Appel ouvert';
@@ -336,23 +336,23 @@
 
       if (response.status === 401) {
         clearStoredSession();
-        showLogin('Session expirÃ©e. Reconnectez-vous.');
+        showLogin('Session expirée. Reconnectez-vous.');
         return;
       }
       if (!response.ok) {
-        setStatus('error', data.error || 'Impossible dâenregistrer la prÃ©sence.');
+        setStatus('error', data.error || 'Impossible d’enregistrer la présence.');
         showLogin();
         return;
       }
 
       authEl.hidden = true;
       if (data.duplicate) {
-        setStatus('success', 'Votre prÃ©sence est dÃ©jÃ  enregistrÃ©e et attend la validation de lâenseignant.');
+        setStatus('success', 'Votre présence est déjà enregistrée et attend la validation de l’enseignant.');
       } else {
-        setStatus('success', 'PrÃ©sence enregistrÃ©e ! Elle sera validÃ©e par lâenseignant.');
+        setStatus('success', 'Présence enregistrée ! Elle sera validée par l’enseignant.');
       }
     } catch (error) {
-      setStatus('error', 'Connexion au serveur impossible. VÃ©rifiez votre rÃ©seau puis rÃ©essayez.');
+      setStatus('error', 'Connexion au serveur impossible. Vérifiez votre réseau puis réessayez.');
       showLogin();
     } finally {
       setBusy(false);
@@ -361,7 +361,7 @@
 
   async function loadInfo() {
     if (!token) {
-      setStatus('error', 'Lien invalide : aucun jeton QR. Scannez le QR affichÃ© par lâenseignant.');
+      setStatus('error', 'Lien invalide : aucun jeton QR. Scannez le QR affiché par l’enseignant.');
       return;
     }
 
@@ -371,13 +371,13 @@
       );
       var data = await response.json().catch(function () { return {}; });
       if (!response.ok) {
-        setStatus('error', data.error || 'QR invalide ou expirÃ©. Demandez un nouveau QR Ã  lâenseignant.');
+        setStatus('error', data.error || 'QR invalide ou expiré. Demandez un nouveau QR à l’enseignant.');
         return;
       }
 
       renderSession(data.session || {});
       if (data.closed) {
-        setStatus('error', 'Lâappel est clÃ´turÃ© pour cette sÃ©ance.');
+        setStatus('error', 'L’appel est clôturé pour cette séance.');
         return;
       }
 
@@ -388,7 +388,7 @@
         showLogin();
       }
     } catch (error) {
-      setStatus('error', 'Impossible de vÃ©rifier le QR. VÃ©rifiez votre rÃ©seau puis rÃ©essayez.');
+      setStatus('error', 'Impossible de vérifier le QR. Vérifiez votre réseau puis réessayez.');
     }
   }
 
@@ -421,7 +421,7 @@
       storeSession(data);
       await attemptScan(data.access_token);
     } catch (error) {
-      setStatus('error', 'Connexion impossible. VÃ©rifiez votre rÃ©seau puis rÃ©essayez.');
+      setStatus('error', 'Connexion impossible. Vérifiez votre réseau puis réessayez.');
     } finally {
       setBusy(false);
     }
